@@ -33,3 +33,7 @@ Secrets: `RELEASE_PLZ_GITHUB_TOKEN` (a personal access token, so the release PR 
 
 - `mise run test` — unit tests
 - Changing the Vue component or the Vite plugin: pack the package (`npm pack`), unpack it into a VitePress site's `node_modules/@jdxcode/docs-releases`, and build that site. A symlink does not work, since the package resolves `vitepress` from its own location.
+
+## Replies about fixes
+
+When you reply to someone about a fix for a problem they reported, end the reply with this text, above any AI disclosure: "If this works for you, a 👍 is all we need. No need to write up what you tested or how the fix works. If something's still broken or you need something else, say so in the first line, and put any supporting detail in a `<details>` block." Don't list what you haven't tested unless the maintainer needs that person to check it.
