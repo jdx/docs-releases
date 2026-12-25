@@ -1,7 +1,18 @@
 # Changelog
 
 ---
-## [0.1.3](https://github.com/jdx/docs-releases/compare/v0.1.2..v0.1.3) - 2026-11-27
+## [0.1.4](https://github.com/jdx/docs-releases/compare/v0.1.3..v0.1.4) - 2026-12-25
+
+### 📚 Documentation
+
+- tell agents to end fix replies with a 👍 request (#22) by [@jdx](https://github.com/jdx) in [#22](https://github.com/jdx/docs-releases/pull/22)
+
+### ⚙️ Miscellaneous Tasks
+
+- restore the release label when updating a release PR (#24) by [@jdx](https://github.com/jdx) in [#24](https://github.com/jdx/docs-releases/pull/24)
+
+---
+## [0.1.3](https://github.com/jdx/docs-releases/compare/v0.1.2..v0.1.3) - 2026-12-03
 
 ### ⚙️ Miscellaneous Tasks
 
