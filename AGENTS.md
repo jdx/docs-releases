@@ -27,7 +27,7 @@ PR titles are squash-merged into the commit message, so they follow the same for
 
 release-plz (`.github/workflows/release-plz.yml`, `scripts/release-plz.sh`) opens a `chore: release vX.Y.Z` PR on every push to `main`, with the version computed by git-cliff and the changelog written to `CHANGELOG.md`. Merging that PR (it carries the `release` label) runs `.github/workflows/release.yml`, which tags the commit and creates the GitHub release; `.github/workflows/publish.yml` then publishes to npm through trusted publishing, and communique rewrites the release notes. Do not bump `package.json` by hand.
 
-Secrets: `RELEASE_PLZ_GITHUB_TOKEN` (a personal access token, so the release PR runs CI and the release triggers `publish.yml`) and `ANTHROPIC_API_KEY` (communique). Without them the workflows fall back to the default token and skip the communique rewrite.
+The secret `RELEASE_PLZ_GITHUB_TOKEN` is a personal access token, so the release PR runs CI and the release triggers `publish.yml`. The repository variables `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID` sign communique in to Claude through GitHub OIDC. Without them the workflows fall back to the default token and skip the communique rewrite.
 
 ## Testing
 
