@@ -32,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write # signs in to Claude
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,12 +41,14 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - name: Rewrite the release notes with communique
         run: |
-          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
-            echo "::warning::ANTHROPIC_API_KEY is not set; keeping the generated release notes"
+          if [ -z "${ANTHROPIC_FEDERATION_RULE_ID:-}" ] || [ -z "${ANTHROPIC_ORGANIZATION_ID:-}" ]; then
+            echo "::warning::ANTHROPIC_FEDERATION_RULE_ID or ANTHROPIC_ORGANIZATION_ID is not set; keeping the generated release notes"
             exit 0
           fi
           TAG_NAME="v$(jq -r .version package.json)"
           communique generate "$TAG_NAME" --github-release
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # The rule only accepts this workflow on main.
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           GITHUB_TOKEN: ${{ secrets.RELEASE_PLZ_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
