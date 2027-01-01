@@ -2,3 +2,14 @@ context = "@jdxcode/docs-releases is an npm package that adds a releases page to
 
 [defaults]
 emoji = false
+
+[release]
+# Like `version = "tag"`, but a feature raises the second number before 1.0.0 too.
+version_command = "node scripts/release-version.mjs"
+title = "chore: release v{version}"
+labels = ["release"]
+checks = ["test"]
+# The daily run of start-release.yml starts a release only then. Half a day is
+# subtracted, so that a release from just after that run's time isn't late.
+every = "2d"
+types = ["feat", "fix"]
