@@ -1,12 +1,10 @@
 name: publish
 
-# Publishes to npm once release.yml has published a confirmed release. npm trusts
-# this file by its name. Started by hand, it only accepts the tag of a release, to
-# repeat a publish that failed.
+# Publishes to npm. release.yml starts this for the tag of a release that it has just
+# published, after the confirmation. npm trusts this file by its name. It only
+# accepts such a tag, also when somebody starts it by hand.
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +13,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

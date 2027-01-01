@@ -30,11 +30,11 @@ Never tag, publish or change the version in `package.json` by hand:
 
 - `start-release.yml` cuts `release/<version>` from the newest commit on `main` that passed its checks, daily if a release is due (`communique.toml`) or by hand. `scripts/release-version.mjs` works out the version, because communique's own rule would make a `feat` a patch before 1.0.0.
 - It starts `release.yml` on `main`. That tests exactly this commit, writes the notes, has the changes reviewed, waits for the maintainer in the environment `release`, makes the tag and the GitHub release, and merges the release back with a merge commit.
-- The published release starts `publish.yml`, which publishes to npm through trusted publishing. Keep its name: npm trusts exactly this file. If it fails, repeat the run.
+- Then it starts `publish.yml` for the new tag, which publishes to npm through trusted publishing. Keep its name: npm trusts exactly this file. If it fails, repeat the run.
 - Never squash or rebase a release pull request, never force-push its branch, and never merge it by hand: the tag has to stay in `main`'s history.
 - If a check of the release fails, fix it on `main` and start the release again once the checks have passed there, with `replace` if the checks of its pull request had passed. If the version changes by that, close the old release pull request first. If publishing stops halfway, repeat the failed jobs of that run.
 
-The secret `RELEASE_PLZ_GITHUB_TOKEN` is a personal access token, so that the release PR runs CI and the release triggers `publish.yml`. The repository variables `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID` sign communique in to Claude through GitHub OIDC.
+The token that pushes the release branch and merges it back comes from [octroi](https://github.com/jdx/octroi) (`OCTROI_URL`), so that CI runs for both. Publishing uses the built-in token. The repository variables `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID` sign communique in to Claude through GitHub OIDC.
 
 ## Testing
 
