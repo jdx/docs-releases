@@ -21,13 +21,20 @@ Releases are driven by commit messages. Use conventional commits: `<type>[option
 
 - `feat:` — new behavior (bumps the minor version)
 - `fix:` — bug fixes (bumps the patch version)
-- `docs:`, `refactor:`, `perf:`, `test:`, `chore:`, `ci:` — no release on their own
+- `perf:`, `revert:`, `security:` — a patch in a release started by hand, but no scheduled release on their own
+- `docs:`, `refactor:`, `test:`, `chore:`, `ci:` — no release on their own
 
 PR titles are squash-merged into the commit message, so they follow the same format.
 
-release-plz (`.github/workflows/release-plz.yml`, `scripts/release-plz.sh`) opens a `chore: release vX.Y.Z` PR on every push to `main`, with the version computed by git-cliff and the changelog written to `CHANGELOG.md`. Merging that PR (it carries the `release` label) runs `.github/workflows/release.yml`, which tags the commit and creates the GitHub release; `.github/workflows/publish.yml` then publishes to npm through trusted publishing, and communique rewrites the release notes. Do not bump `package.json` by hand.
+Never tag, publish or change the version in `package.json` by hand:
 
-The secret `RELEASE_PLZ_GITHUB_TOKEN` is a personal access token, so the release PR runs CI and the release triggers `publish.yml`. The repository variables `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID` sign communique in to Claude through GitHub OIDC. Without them the workflows fall back to the default token and skip the communique rewrite.
+- `start-release.yml` cuts `release/<version>` from the newest commit on `main` that passed its checks, daily if a release is due (`communique.toml`) or by hand. `scripts/release-version.mjs` works out the version, because communique's own rule would make a `feat` a patch before 1.0.0.
+- It starts `release.yml` on `main`. That tests exactly this commit, writes the notes, has the changes reviewed, waits for the maintainer in the environment `release`, makes the tag and the GitHub release, and merges the release back with a merge commit.
+- The published release starts `publish.yml`, which publishes to npm through trusted publishing. Keep its name: npm trusts exactly this file. If it fails, repeat the run.
+- Never squash or rebase a release pull request, never force-push its branch, and never merge it by hand: the tag has to stay in `main`'s history.
+- If a check of the release fails, fix it on `main` and start the release again once the checks have passed there. If the version changes by that, close the old release pull request first. If publishing stops halfway, repeat the failed jobs of that run.
+
+The secret `RELEASE_PLZ_GITHUB_TOKEN` is a personal access token, so that the release PR runs CI and the release triggers `publish.yml`. The repository variables `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID` sign communique in to Claude through GitHub OIDC.
 
 ## Testing
 
