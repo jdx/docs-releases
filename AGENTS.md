@@ -32,7 +32,7 @@ Never tag, publish or change the version in `package.json` by hand:
 - It starts `release.yml` on `main`. That tests exactly this commit, writes the notes, has the changes reviewed, waits for the maintainer in the environment `release`, makes the tag and the GitHub release, and merges the release back with a merge commit.
 - The published release starts `publish.yml`, which publishes to npm through trusted publishing. Keep its name: npm trusts exactly this file. If it fails, repeat the run.
 - Never squash or rebase a release pull request, never force-push its branch, and never merge it by hand: the tag has to stay in `main`'s history.
-- If a check of the release fails, fix it on `main` and start the release again once the checks have passed there. If the version changes by that, close the old release pull request first. If publishing stops halfway, repeat the failed jobs of that run.
+- If a check of the release fails, fix it on `main` and start the release again once the checks have passed there, with `replace` if the checks of its pull request had passed. If the version changes by that, close the old release pull request first. If publishing stops halfway, repeat the failed jobs of that run.
 
 The secret `RELEASE_PLZ_GITHUB_TOKEN` is a personal access token, so that the release PR runs CI and the release triggers `publish.yml`. The repository variables `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID` sign communique in to Claude through GitHub OIDC.
 
