@@ -1,6 +1,24 @@
+min_version = "2026.12.23"
+
 [tools]
 node = "26"
 
 [tasks.test]
 description = "Run the unit tests"
 run = "npm test"
+
+# This package has only peer dependencies and no npm lockfile. Review the
+# supported VitePress and Vue ranges manually when testing new majors.
+[upgrade_prs]
+extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
+schedule = "friday"
+# Without required checks, automatic merging could skip CI.
+automerge = false
+
+[upgrade_prs.groups.node]
+tools = ["node"]
+
+[upgrade_prs.groups.node-major]
+tools = ["node"]
+bump = true
+automerge = false
