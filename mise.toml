@@ -7,6 +7,8 @@ node = "26"
 description = "Run the unit tests"
 run = "npm test"
 
+# This package has only peer dependencies and no npm lockfile. Review the
+# supported VitePress and Vue ranges manually when testing new majors.
 [upgrade_prs]
 extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
 schedule = "friday"
